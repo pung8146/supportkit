@@ -25,7 +25,7 @@ export const STATUS_LABELS: Record<InquiryRow['status'], string> = { new: '처�
 
 const OUTCOME_NOTES: Record<string, string> = {
   no_match: '등록된 안내에서 답을 찾지 못해 안내 문구로 응답했습니다.',
-  verify_failed: '답변의 금액이나 기간이 안내와 맞지 않아 안내 문구로 바꿨습니다.',
+  verify_failed: '답변의 근거나 금액·기간을 안내에서 확인하지 못해 안내 문구로 바꿨습니다.',
   refused: '안전 정책에 따라 답변하지 않았습니다.',
   error: '답변 중 오류가 났습니다.',
 };

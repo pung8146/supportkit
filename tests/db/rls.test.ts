@@ -293,6 +293,26 @@ describe('demo and install rules', () => {
   });
 });
 
+describe('knowledge limits', () => {
+  const item = (fields: object) => ({ bot_id: b.botId, kind: 'text', title: 't', body: 'b', ...fields });
+
+  it('rejects oversized or empty knowledge sent straight to the API', async () => {
+    expect((await b.client.from('knowledge_items').insert(item({ body: 'x'.repeat(4001) }))).error).not.toBeNull();
+    expect((await b.client.from('knowledge_items').insert(item({ title: 'x'.repeat(201) }))).error).not.toBeNull();
+    expect((await b.client.from('knowledge_items').insert(item({ body: '' }))).error).not.toBeNull();
+    expect((await b.client.from('knowledge_items').insert(item({ body: 'x'.repeat(4000) }))).error).toBeNull();
+  });
+
+  it('caps the number of items per bot', async () => {
+    const { count } = await service.from('knowledge_items').select('*', { count: 'exact', head: true }).eq('bot_id', b.botId);
+    const fill = Array.from({ length: 200 - (count ?? 0) }, () => item({}));
+    expect((await b.client.from('knowledge_items').insert(fill)).error).toBeNull();
+    const over = await b.client.from('knowledge_items').insert(item({}));
+    expect(over.error?.message).toContain('knowledge item limit reached');
+    await service.from('knowledge_items').delete().eq('bot_id', b.botId);
+  });
+});
+
 describe('quotas', () => {
   const take = (key: string, limit: number) =>
     service.rpc('consume_quota', { p_key: key, p_limit: limit, p_ttl_seconds: 60 }).then(({ data, error }) => {

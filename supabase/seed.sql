@@ -7,7 +7,8 @@ values (
   '소담공방 안내',
   '문의하기',
   '안녕하세요. 배송, 교환, 환불에 대해 안내해 드릴게요.',
-  array['환불은 며칠 안에 되나요?', '배송비는 얼마인가요?'],
+  -- The last one is not in the knowledge on purpose: one tap shows the hand-off to an inquiry.
+  array['환불은 며칠 안에 되나요?', '배송비는 얼마인가요?', '선물 포장도 되나요?'],
   '{"accent": "#1f4d3f", "position": "right"}',
   array['http://localhost:5174', 'http://localhost:5175'],
   1000000

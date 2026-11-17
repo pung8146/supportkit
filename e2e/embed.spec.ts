@@ -106,6 +106,8 @@ test('keeps the question and retries after a provider failure', async ({ page })
   const retry = widget.getByRole('button', { name: '다시 시도' });
   await expect(retry).toBeEnabled();
   await expect(widget.locator('.question')).toHaveText('__fail__ 환불');
+  // A provider outage must not strand the visitor: the inquiry path stays open.
+  await expect(widget.getByRole('button', { name: '담당자에게 문의 남기기' })).toBeVisible();
 
   await retry.click();
   await expect.poll(() => chatRequests).toBe(2);

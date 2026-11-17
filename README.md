@@ -41,3 +41,5 @@ API 키 없이 둘러보려면 `apps/admin/.env.local`에 `LLM_MODE=fake`를 넣
 | `corepack pnpm test:db` | RLS, 테넌트 분리, 카운터, 정리 작업 (로컬 Supabase) | 없음 |
 | `corepack pnpm e2e` | Chromium·Firefox·WebKit E2E, axe 접근성, 성능 | 없음 (가짜 LLM) |
 | `corepack pnpm test:eval` | 실제 Claude Haiku 5.5·임베딩으로 답변 품질·검색·지연 측정 | 1~2센트 |
+
+E2E(가짜 임베딩)와 eval(실제 임베딩)은 같은 로컬 DB의 색인을 씁니다. 번갈아 돌릴 때는 먼저 `corepack pnpm exec supabase db reset`으로 지식을 다시 색인하세요. 섞인 색인으로는 검색 결과가 무의미합니다.

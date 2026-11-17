@@ -19,6 +19,7 @@ export async function embedTexts(texts: string[]): Promise<number[][]> {
     method: 'POST',
     headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
     body: JSON.stringify({ model: MODEL, input: texts }),
+    signal: AbortSignal.timeout(10_000),
   });
   if (!response.ok) throw new Error(`embedding failed: ${response.status} ${await response.text()}`);
 

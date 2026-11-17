@@ -28,6 +28,8 @@ export async function notifyInquiry(bot: Bot, inquiryId: string, question: strin
 
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
+    // The visitor is waiting for "접수되었어요" behind this call.
+    signal: AbortSignal.timeout(5_000),
     headers: {
       authorization: `Bearer ${key}`,
       'content-type': 'application/json',

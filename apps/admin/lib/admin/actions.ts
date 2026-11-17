@@ -83,6 +83,7 @@ export async function saveKnowledge(botId: string, itemId: string | null, input:
     : await supabase.from('knowledge_items').insert({ ...values, bot_id: bot.id });
   if (result.error) {
     console.error(result.error);
+    if (result.error.message.includes('knowledge item limit')) return { error: '안내는 200개까지 등록할 수 있습니다.' };
     return { error: '저장하지 못했습니다. 잠시 후 다시 시도해 주세요.' };
   }
 

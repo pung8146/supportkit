@@ -212,7 +212,9 @@ export function App({ config, auth, initialMessages, initialConversation, onClos
               {message.status === 'done' && message.sources && message.sources.length > 0 && (
                 <p className="sources">근거 · {message.sources.map((source) => source.title).join(', ')}</p>
               )}
-              {(message.status === 'limited' || (message.status === 'done' && message.outcome && message.outcome !== 'answered')) && (
+              {(message.status === 'limited' ||
+                message.status === 'error' ||
+                (message.status === 'done' && message.outcome && message.outcome !== 'answered')) && (
                 <>
                   {message.inquiry === 'sent' && <p className="status">문의가 접수되었어요. 담당자가 확인 후 연락드릴게요.</p>}
                   {message.inquiry === 'open' && (
